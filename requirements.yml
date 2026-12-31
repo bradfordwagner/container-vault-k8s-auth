@@ -2,8 +2,8 @@
   version: v1.1.10
 - src: andrewrothstein.hashi
   version: v0.3.8
-- src: andrewrothstein.jq
-  version: v1.0.8
+- src: bradfordwagner.qq
+  version: 0.1.5
 - src: andrewrothstein.kubectl
   version: v1.5.13
 

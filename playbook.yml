@@ -2,13 +2,17 @@
 - hosts: localhost
   vars:
     kubectl_ver: v1.24.0
-    jq_ver: 1.6
     hashi_apps:
       - name: vault
         ver: 1.9.4
   roles:
     - role: andrewrothstein.bash
     - role: andrewrothstein.hashi
-    - role: andrewrothstein.jq
+    - role: bradfordwagner.qq
     - role: andrewrothstein.kubectl
-
+  tasks:
+    - name: smoketest qq is on path and runs
+      shell: echo '{"hello":"world"}' | qq -r .hello
+      register: qq_smoketest
+      changed_when: false
+      failed_when: qq_smoketest.rc != 0 or qq_smoketest.stdout != 'world'
